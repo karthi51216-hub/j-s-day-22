@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 22</title>
+</head>
+<body>
+
+    <h1>task 1</h1>
+    Display the number of characters typed in an input field in real time.
+
+    <input type="text" id="inputField" placeholder="Type something...">
+    <p>Character Count: <span id="charCount">0</span></p>
+    <script>
+        const inputField = document.getElementById('inputField');
+        const charCount = document.getElementById('charCount');
+
+        inputField.addEventListener('input', () => {
+            charCount.textContent = inputField.value.length;
+        });
+    </script>
+    <hr>
+
+    <h1>task 2</h1>
+
+    Change the border color of an input field while the user is typing
+
+    <input type="text" id="colorInput" placeholder="Type to change border color">
+    <script>
+        const colorInput = document.getElementById('colorInput');
+
+        colorInput.addEventListener('input', () => {
+            colorInput.style.borderColor = 'blue';
+        });
+
+        colorInput.addEventListener('blur', () => {
+            colorInput.style.borderColor = '';
+        });
+    </script>   
+    <hr>
+
+    <h1>task 3</h1>
+    show a live preview of text entered in an input field.
+
+    <input type="text" id="previewInput" placeholder="Type to see preview">
+    <p>Live Preview: <span id="livePreview"></span></p>
+    <script>
+        const previewInput = document.getElementById('previewInput');
+        const livePreview = document.getElementById('livePreview');
+
+        previewInput.addEventListener('input', () => {
+            livePreview.textContent = previewInput.value;
+        }); 
+    </script>
+    <hr>
+
+    <h1>task 4</h1>
+    Display remaining characters allowed in a textarea while typing
+
+    <textarea id="textArea" maxlength="100" placeholder="Type something... (max 100 characters)"></textarea>
+    <p>Remaining Characters: <span id="remainingChars">100</span></p>
+    <script>
+        const textArea = document.getElementById('textArea');
+        const remainingChars = document.getElementById('remainingChars');
+
+        textArea.addEventListener('input', () => {
+            const maxLength = textArea.getAttribute('maxlength');
+            const currentLength = textArea.value.length;
+            remainingChars.textContent = maxLength - currentLength;
+        }); 
+    </script>
+    <hr>
+
+    <h1>task 5</h1>
+
+Show an error message immediately when input is left empty.
+
+    <input type="text" id="errorInput" placeholder="Leave empty to see error">
+    <p id="errorMessage" style="color: red; display: none;">This field cannot be left empty!</p>
+    <script>
+        const errorInput = document.getElementById('errorInput');
+        const errorMessage = document.getElementById('errorMessage');
+        errorInput.addEventListener('input', () => {
+            if (errorInput.value.trim() === '') {
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+    </script>
+    <hr>
+
+    <h1>task 6</h1>
+    Enable a submit button only when all required fields are filled
+
+    <input type="text" id="requiredInput1" placeholder="Required Field 1">
+    <input type="text" id="requiredInput2" placeholder="Required Field 2">
+    <button id="submitButton" disabled>Submit</button>
+    <script>
+        const requiredInput1 = document.getElementById('requiredInput1');
+        const requiredInput2 = document.getElementById('requiredInput2');
+        const submitButton = document.getElementById('submitButton');
+
+        function checkInputs() {
+            if (requiredInput1.value.trim() !== '' && requiredInput2.value.trim() !== '') {
+                submitButton.disabled = false;
+            } else {
+                submitButton.disabled = true;
+            }
+        }
+
+        requiredInput1.addEventListener('input', checkInputs);
+        requiredInput2.addEventListener('input', checkInputs);
+    </script>
+    <hr>
+
+    <h1>task 7</h1>
+
+    Display the current mouse X and Y position on the page.
+
+    <p>Mouse Position: X: <span id="mouseX">0</span>, Y: <span id="mouseY">0</span></p>
+    <script>
+        const mouseX = document.getElementById('mouseX');
+        const mouseY = document.getElementById('mouseY');
+        document.addEventListener('mousemove', (event) => {
+            mouseX.textContent = event.clientX;
+            mouseY.textContent = event.clientY;
+        });
+    </script>
+    <hr>
+
+    <h1>task 8</h1>
+   
+Change the background color of a section while scrolling.
+
+    <div id="colorSection" style="height: 200vh; background-color: lightgray;">
+        <h2>Scroll to change background color</h2>
+    </div>
+    <script>
+        const colorSection = document.getElementById('colorSection');
+
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const maxScroll = document.body.scrollHeight - window.innerHeight;
+            const scrollPercentage = scrollPosition / maxScroll;
+            const red = Math.min(255, Math.floor(scrollPercentage * 255));
+            const blue = 255 - red;
+            colorSection.style.backgroundColor = `rgb(${red}, 100, ${blue})`;
+        });
+    </script>
+    <hr>    
+
+    <h1>task 9</h1>
+
+    Highlight an input field when it contains invalid data
+
+    <input type="text" id="emailInput" placeholder="Enter your email">
+    <script>
+        const emailInput = document.getElementById('emailInput');
+
+        emailInput.addEventListener('input', () => {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailInput.value)) {
+                emailInput.style.borderColor = 'red';
+            } else {
+                emailInput.style.borderColor = '';
+            }
+        });     
+    </script>
+    <hr>
+
+    <h1>task 10</h1>
+
+show password strength while the user types.
+
+    <input type="password" id="passwordInput" placeholder="Enter your password">
+    <p>Password Strength: <span id="passwordStrength">Weak</span></p>
+    <script>
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordStrength = document.getElementById('passwordStrength');
+
+        passwordInput.addEventListener('input', () => {
+            const value = passwordInput.value;
+            let strength = 'Weak';
+            if (value.length >= 8 && /[A-Z]/.test(value) && /[0-9]/.test(value) && /[\W]/.test(value)) {
+                strength = 'Strong';
+            } else if (value.length >= 6) {
+                strength = 'Medium';
+            }
+            passwordStrength.textContent = strength;
+        });
+    </script>   
+    <hr>
+
+    <h1>task 11</h1>
+
+Update a counter every second using JavaScript.
+
+    <p>Counter: <span id="counter">0</span></p>
+    <script>
+        const counter = document.getElementById('counter');
+        let count = 0;
+        setInterval(() => {
+            count++;
+            counter.textContent = count;
+        }, 1000);
+    </script>
+    <hr>
+
+
+    <h1>task 12</h1>
+Display the current time and update it live.
+
+    <p>Current Time: <span id="currentTime"></span></p>
+    <script>
+        const currentTime = document.getElementById('currentTime');
+
+        function updateTime() {
+            const now = new Date();
+            currentTime.textContent = now.toLocaleTimeString();
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+    <hr>    
+
+    <h1>task 13</h1>
+
+Change text color in real time based on input length.
+
+    <input type="text" id="lengthInput" placeholder="Type something...">
+    <p id="lengthText">This text changes color based on input length.</p>
+    <script>
+        const lengthInput = document.getElementById('lengthInput');
+        const lengthText = document.getElementById('lengthText');
+
+        lengthInput.addEventListener('input', () => {
+            const length = lengthInput.value.length;
+            if (length < 5) {
+                lengthText.style.color = 'red';
+            } else if (length < 10) {
+                lengthText.style.color = 'orange';
+            } else {
+                lengthText.style.color = 'green';
+            }
+        });
+    </script>
+    <hr>    
+
+    <h1>task 14</h1>
+
+    Show a live word count for a textarea
+
+    <textarea id="wordCountArea" placeholder="Type something..."></textarea>
+    <p>Word Count: <span id="wordCount">0</span></p>
+    <script>
+        const wordCountArea = document.getElementById('wordCountArea');
+        const wordCount = document.getElementById('wordCount');
+
+        wordCountArea.addEventListener('input', () => {
+            const words = wordCountArea.value.trim().split(/\s+/).filter(word => word.length > 0);
+            wordCount.textContent = words.length;
+        });
+    </script>
+<hr>
+
+<h1>task 15</h1>
+Display a warning when Caps Lock is turned on while typing.
+
+    <input type="text" id="capsLockInput" placeholder="Type something...">
+    <p id="capsLockWarning" style="color: red; display: none;">Warning: Caps Lock is ON!</p>
+    <script>
+        const capsLockInput = document.getElementById('capsLockInput');
+        const capsLockWarning = document.getElementById('capsLockWarning');
+
+        capsLockInput.addEventListener('keydown', (event) => {
+            if (event.getModifierState('CapsLock')) {
+                capsLockWarning.style.display = 'block';
+            } else {
+                capsLockWarning.style.display = 'none';
+            }
+        });
+
+        capsLockInput.addEventListener('keyup', (event) => {
+            if (!event.getModifierState('CapsLock')) {
+                capsLockWarning.style.display = 'none';
+            }
+        });
+    </script>
+    <hr>    
+
+    <h1>task 16</h1>
+    Automatically convert text to uppercase while typing
+
+    <input type="text" id="uppercaseInput" placeholder="Type something...">
+    <script>    
+        const uppercaseInput = document.getElementById('uppercaseInput');
+
+        uppercaseInput.addEventListener('input', () => {
+            uppercaseInput.value = uppercaseInput.value.toUpperCase();
+        }); 
+    </script>
+    <hr>
+
+
+<h1>task 17</h1>
+
+Show or hide helper text based on input focus.
+
+    <input type="text" id="helperInput" placeholder="Focus to see helper text">
+    <p id="helperText" style="display: none; color: gray;">This is some helpful information.</p>
+    <script>
+        const helperInput = document.getElementById('helperInput');
+        const helperText = document.getElementById('helperText');
+
+        helperInput.addEventListener('focus', () => {
+            helperText.style.display = 'block';
+        });
+
+        helperInput.addEventListener('blur', () => {
+            helperText.style.display = 'none';
+        });
+    </script>
+    <hr>    
+
+    <h1>task 18</h1>
+    Display selected range slider value in real time
+
+    <input type="range" id="rangeSlider" min="0" max="100" value="50">
+    <p>Slider Value: <span id="sliderValue">50</span></p>
+    <script>
+        const rangeSlider = document.getElementById('rangeSlider');
+        const sliderValue = document.getElementById('sliderValue');
+
+        rangeSlider.addEventListener('input', () => {
+            sliderValue.textContent = rangeSlider.value;
+        }); 
+
+    </script>
+    <hr>
+
+    <h1>task 19</h1>
+    Change button style while it is being pressed
+
+    <button id="pressButton">Press Me</button>
+    <script>
+        const pressButton = document.getElementById('pressButton');
+
+        pressButton.addEventListener('mousedown', () => {
+            pressButton.style.backgroundColor = 'gray';
+            pressButton.style.color = 'white';
+        });
+
+        pressButton.addEventListener('mouseup', () => {
+            pressButton.style.backgroundColor = '';
+            pressButton.style.color = '';
+        }); 
+    </script>
+    <hr>
+    <h1>task 20</h1>
+    Display a loading message while processing input
+
+    <input type="text" id="loadingInput" placeholder="Type something...">
+    <p id="loadingMessage" style="display: none; color: blue;">Loading  ...</p>
+    <script>
+        const loadingInput = document.getElementById('loadingInput');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        let timeout;
+        loadingInput.addEventListener('input', () => {
+            loadingMessage.style.display = 'block';
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                loadingMessage.style.display = 'none';
+            }, 1000);
+        }); 
+    </script>
+    <hr>    
+
+
+    <h1>task 21</h1>
+
+    Show a success message immediately after valid input
+
+    <input type="text" id="successInput" placeholder="Enter at least 5 characters">     
+    <p id="successMessage" style="color: green; display: none;">Success! Valid input.</p>   
+    <script>
+        const successInput = document.getElementById('successInput');
+        const successMessage = document.getElementById('successMessage');
+
+        successInput.addEventListener('input', () => {
+            if (successInput.value.length >= 5) {
+                successMessage.style.display = 'block';
+            } else {
+                successMessage.style.display = 'none';
+            }
+        }); 
+    </script>
+    <hr>
+
+
+    <h1>task 22</h1>
+
+Highlight matching text as the user types in a search box.
+
+    <input type="text" id="searchInput" placeholder="Type to search...">
+    <p id="textToSearch">This is some sample text to demonstrate live search highlighting.</p>
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const textToSearch = document.getElementById('textToSearch');
+
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value;
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            const originalText = 'This is some sample text to demonstrate live search highlighting.';
+            if (searchTerm) {
+                textToSearch.innerHTML = originalText.replace(regex, '<span style="background-color: yellow;">$1</span>');
+            } else {
+                textToSearch.textContent = originalText;
+            }
+        });
+    </script>
+    <hr>    
+
+
+    <h1>task 23</h1>
+    Disable a button in real time when input exceeds limit  
+
+    <input type="text" id="limitInput" placeholder="Max 10 characters">
+    <button id="limitButton">Submit</button>    
+    <script>
+        const limitInput = document.getElementById('limitInput');
+        const limitButton = document.getElementById('limitButton');
+
+        limitInput.addEventListener('input', () => {
+            if (limitInput.value.length > 10) {
+                limitButton.disabled = true;
+            } else {
+                limitButton.disabled = false;
+            }
+        });
+    </script>
+    <hr>
+
+    <h1>task 24</h1>
+
+    Change page title dynamically based on user input
+    <input type="text" id="titleInput" placeholder="Type to change page title">
+    <script>    
+        const titleInput = document.getElementById('titleInput');
+
+        titleInput.addEventListener('input', () => {
+            document.title = titleInput.value || 'Day 22';
+        });     
+    </script>
+        <hr>
+
+        <h1>task 25</h1>
+        .Display a message when the user stops typing.
+
+        <input type="text" id="stopTypingInput" placeholder="Type something...">            
+        <p id="stopTypingMessage" style="color: green; display: none;">You stopped typing!</p>
+        <script>    
+            const stopTypingInput = document.getElementById('stopTypingInput');
+            const stopTypingMessage = document.getElementById('stopTypingMessage');
+
+            let typingTimeout;
+            stopTypingInput.addEventListener('input', () => {
+                clearTimeout(typingTimeout);
+                stopTypingMessage.style.display = 'none';
+                typingTimeout = setTimeout(() => {
+                    stopTypingMessage.style.display = 'block';
+                }, 1000);
+            });
+
+        </script>
+        <hr>
+
+  
+        <h1>task 26</h1>
+
+.Create a live form validation system without page reload
+
+        <form id="liveForm">
+            <input type="text" id="nameInput" placeholder="Name" required>
+            <input type="email" id="emailInputForm" placeholder="Email" required>
+            <button type="submit">Submit</button>
+            <p id="formMessage" style="color: red; display: none;">Please fill out all fields correctly.</p>
+        </form>
+        <script>    
+            const liveForm = document.getElementById('liveForm');
+            const nameInput = document.getElementById('nameInput');
+            const emailInputForm = document.getElementById('emailInputForm');
+            const formMessage = document.getElementById('formMessage');
+
+            liveForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (nameInput.value.trim() === '' || !emailPattern.test(emailInputForm.value)) {
+                    formMessage.style.display = 'block';
+                } else {
+                    formMessage.style.display = 'none';
+                    alert('Form submitted successfully!');
+                }
+            });
+        </script>
+        <hr>    
+
+        <h1>task 27</h1>
+        Show real-time preview of selected image before upload
+        <input type="file" id="imageInput" accept="image/*">
+        <br>
+        <img id="imagePreview" src="" alt="Image Preview" style="display: none; max-width: 200px; margin-top: 10px;">
+        <script>
+
+            const imageInput = document.getElementById('imageInput');
+            const imagePreview = document.getElementById('imagePreview');
+
+            imageInput.addEventListener('change', () => {
+                const file = imageInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.src = '';
+                    imagePreview.style.display = 'none';
+                }
+            }); 
+        </script>
+        <hr>
+
+        <h1>task 28</h1>
+
+.Filter a list of items dynamically as the user types.
+
+
+        <input type="text" id="filterInput" placeholder="Type to filter items">
+        <ul id="itemList">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Orange</li>
+            <li>Mango</li>
+            <li>Pineapple</li>
+            <li>Grapes</li>
+        </ul>
+        <script>
+            const filterInput = document.getElementById('filterInput');
+            const itemList = document.getElementById('itemList');
+            const items = itemList.getElementsByTagName('li');
+
+            filterInput.addEventListener('input', () => {
+                const filterValue = filterInput.value.toLowerCase();
+                for (let i = 0; i < items.length; i++) {
+                    const itemText = items[i].textContent.toLowerCase();
+                    if (itemText.includes(filterValue)) {
+                        items[i].style.display = '';
+                    } else {
+                        items[i].style.display = 'none';
+                    }
+                }
+            });
+        </script>
+        <hr>        
+
+        <h1>task 29</h1>
+
+Save input data automatically while the user is typing
+
+        <input type="text" id="autoSaveInput" placeholder="Type something...">
+        <p id="saveStatus" style="color: green; display: none;">All changes saved.</p>
+        <script>
+            const autoSaveInput = document.getElementById('autoSaveInput');
+            const saveStatus = document.getElementById('saveStatus  ');     
+            let saveTimeout;    
+
+            autoSaveInput.addEventListener('input', () => {
+                clearTimeout(saveTimeout);
+                saveStatus.style.display = 'none';
+                saveTimeout = setTimeout(() => {
+                    // Simulate saving data
+                    saveStatus.style.display = 'block';
+                }, 1000);
+            }); 
+        </script>
+        <hr>
+
+        <h1>task 30</h1>
+        Restore saved input values when the page reloads.
+        <input type="text" id="restoreInput" placeholder="Type something...">
+        <script>    
+            const restoreInput = document.getElementById('restoreInput');
+
+            // Load saved value on page load
+            window.addEventListener('load', () => {
+                const savedValue = localStorage.getItem('restoreInputValue');
+                if (savedValue) {
+                    restoreInput.value = savedValue;
+                }
+            });
+
+            // Save value on input
+            restoreInput.addEventListener('input', () => {
+                localStorage.setItem('restoreInputValue', restoreInput.value);
+            }); 
+        </script>
+        <hr>
+
+        <h1>task 31</h1>
+        .Show online/offline status in real time
+        <p>Network Status: <span id="networkStatus">Online</span></p>   
+        <script>    
+            const networkStatus = document.getElementById('networkStatus');
+
+            function updateNetworkStatus() {
+                if (navigator.onLine) {
+                    networkStatus.textContent = 'Online';
+                    networkStatus.style.color = 'green';
+                } else {
+                    networkStatus.textContent = 'Offline';
+                    networkStatus.style.color = 'red';
+                }
+            }
+
+            window.addEventListener('online', updateNetworkStatus);
+            window.addEventListener('offline', updateNetworkStatus);
+
+            // Initial status
+            updateNetworkStatus();  
+        </script>
+        <hr>
+
+        <h1>task 32</h1>
+        Update UI instantly when a checkbox is checked or unchecked.
+        <input type="checkbox" id="toggleCheckbox"> Show Details
+        <div id="detailsSection" style="display: none; margin-top: 10px;">
+            <p>Here are some additional details...</p>  
+        </div>
+        <script>
+            const toggleCheckbox = document.getElementById('toggleCheckbox');
+            const detailsSection = document.getElementById('detailsSection');
+
+            toggleCheckbox.addEventListener('change', () => {
+                if (toggleCheckbox.checked) {
+                    detailsSection.style.display = 'block';
+                } else {
+                    detailsSection.style.display = 'none';
+                }
+            });     
+        </script>
+        <hr>
+
+        <h1>task 33</h1>
+
+.Show a confirmation message when all fields are valid.
+
+        <input type="text" id="confirmNameInput" placeholder="Name" required>
+        <input type="email" id="confirmEmailInput" placeholder="Email" required>
+        <button id="confirmButton">Submit</button>
+        <p id="confirmMessage" style="color: green; display: none;">All fields are valid!</p>
+        <script>    
+            const confirmNameInput = document.getElementById('confirmNameInput');
+            const confirmEmailInput = document.getElementById('confirmEmailInput');
+            const confirmButton = document.getElementById('confirmButton');
+            const confirmMessage = document.getElementById('confirmMessage');
+
+            function validateFields() {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (confirmNameInput.value.trim() !== '' && emailPattern.test(confirmEmailInput.value)) {
+                    confirmMessage.style.display = 'block';
+                } else {
+                    confirmMessage.style.display = 'none';
+                }
+            }
+
+            confirmNameInput.addEventListener('input', validateFields);
+            confirmEmailInput.addEventListener('input', validateFields);
+        </script>
+        <hr>        
+
+
+        <h1>task 34</h1>
+        .Track and display total time spent on the page
+
+        <p>Total Time on Page: <span id="timeSpent">0</span> seconds</p>
+        <script>
+            const timeSpent = document.getElementById('timeSpent');
+            let seconds = 0;
+
+            setInterval(() => {
+                seconds++;
+                timeSpent.textContent = seconds;
+            }, 1000);       
+
+        </script>
+            <hr>
+
+            <h1>task 35</h1>
+
+        Show real-time typing speed (characters per second)
+        <input type="text" id="typingSpeedInput" placeholder="Type something...">
+        <p>Typing Speed: <span id="typingSpeed">0</span> characters
+        <script>
+            const typingSpeedInput = document.getElementById('typingSpeedInput');
+            const typingSpeed = document.getElementById('typingSpeed');
+            let startTime;
+            let charCounnt = 0;
+
+            typingSpeedInput.addEventListener('input', () => {
+                if (!startTime) {
+                    startTime = Date.now();
+                }
+                charCount = typingSpeedInput.value.length;
+                const elapsedTime = (Date.now() - startTime) / 1000; // in seconds
+                const speed = elapsedTime > 0 ? (charCount / elapsedTime).toFixed(2) : 0;
+                typingSpeed.textContent = speed;
+            }); 
+        </script>
+        <hr>   
+        
+        <h1>task 36</h1>
+        Change layout styles dynamically based on window size
+
+        <p>Resize the window to see layout changes.</p>
+        <script>
+            function updateLayout() {
+                if (window.innerWidth < 600) {
+                    document.body.style.backgroundColor = 'lightyellow';
+                } else {
+                    document.body.style.backgroundColor = '';
+                }
+            }
+
+            window.addEventListener('resize', updateLayout);
+            // Initial layout update
+            updateLayout(); 
+        </script>
+        <hr>
+
+        <h1>task 37</h1>
+
+.Display scroll percentage while scrolling the page.
+        <p>Scroll Percentage: <span id="scrollPercentage">0</span>%</p>
+        <script>
+            const scrollPercentage = document.getElementById('scrollPercentage');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                const scrolled = (scrollTop / docHeight) * 100;
+                scrollPercentage.textContent = scrolled.toFixed(2);
+            }); 
+        </script>
+        <hr>    
+
+        <h1>task 38</h1>
+        .Highlight the active section while scrolling
+
+        <nav>
+            <a href="#section1" class="nav-link">Section 1</a>
+            <a href="#section2" class="nav-link">Section 2</a>
+            <a href="#section3" class="nav-link">Section 3</a>  
+        </nav>
+        <div id="section1" style="height: 100vh; border: 1px solid black;">Section 1</div>
+        <div id="section2" style="height: 100vh; border:
+            1px solid black;">Section 2</div>   
+        <div id="section3" style="height: 100vh; border: 1px solid black;">Section 3</div>
+        <script>
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('div[id^="section"]');
+
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 50) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }); 
+        </script>
+        <hr>
+
+
+        <h1>task 39</h1>
+        Disable form fields in real time based on user selection.
+
+        <select id="disableSelect">
+            <option value="enable">Enable Fields</option>
+            <option value="disable">Disable Fields</option> 
+        </select>
+        <input type="text" id="field1" placeholder="Field 1">
+        <input type="text" id="field2" placeholder="Field 2">
+        <script>
+            const disableSelect = document.getElementById('disableSelect');
+            const field1 = document.getElementById('field1');
+            const field2 = document.getElementById('field2');
+
+            disableSelect.addEventListener('change', () => {
+                const isDisabled = disableSelect.value === 'disable';
+                field1.disabled = isDisabled;
+                field2.disabled = isDisabled;
+            }); 
+        </script>
+        <hr>
+
+
+        <h1>task 40</h1>
+
+        Show tooltip text when hovering over elements.
+
+        <button id="tooltipButton" title="This is a tooltip message!">Hover over me</button>
+        <script>
+            const tooltipButton = document.getElementById('tooltipButton');
+
+            tooltipButton.addEventListener('mouseover', () => {
+                // Tooltip is shown by default using the title attribute
+            });
+
+            tooltipButton.addEventListener('mouseout', () => {
+                // Tooltip is hidden by default when not hovering
+            }); 
+        </script>
+        <hr>
+
+
+        <h1>task 41</h1>
+
+Update multiple UI elements using a single event.
+
+        <input type="text" id="multiInput" placeholder="Type something...">
+        <p>Uppercase: <span id="upperCaseText"></span></p>
+        <p>Lowercase: <span id="lowerCaseText"></span></p>
+        <script>
+            const multiInput = document.getElementById('multiInput');   
+            const upperCaseText = document.getElementById('upperCaseText');
+            const lowerCaseText = document.getElementById('lowerCaseText'); 
+            multiInput.addEventListener('input', () => {
+                upperCaseText.textContent = multiInput.value.toUpperCase();
+                lowerCaseText.textContent = multiInput.value.toLowerCase();
+            });
+        </script>
+        <hr>
+
+        <h1>task 42</h1>
+
+   Display a live countdown to a specific time
+
+    <p>Countdown to New Year: <span id="countdownTimer"></span></p>
+    <script>
+        const countdownTimer = document.getElementById('countdownTimer');
+        const targetDate = new Date(new Date().getFullYear() + 1, 0, 1); // Next New Year
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = targetDate - now;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((difference / (1000 * 60)) % 60);
+            const seconds = Math.floor((difference / 1000) % 60);
+
+            countdownTimer.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+    <hr>    
+
+    <h1>task 43</h1>
+    Show dynamic suggestions while typing (basic)
+    <input type="text" id="suggestionInput" placeholder="Type to get suggestions">      
+    <ul id="suggestionList" style="border: 1px solid #ccc; max-width: 200px; display: none;"></ul>
+
+    <script>
+        const suggestionInput = document.getElementById('suggestionInput');
+        const suggestionList = document.getElementById('suggestionList');
+        const suggestions = ['Apple', 'Banana', 'Orange', 'Mango', 'Pineapple', 'Grapes', 'Strawberry'];
+
+        suggestionInput.addEventListener('input', () => {
+            const inputValue = suggestionInput.value.toLowerCase();
+            suggestionList.innerHTML = '';
+            if (inputValue) {
+                const filteredSuggestions = suggestions.filter(item => item.toLowerCase().includes(inputValue));
+                filteredSuggestions.forEach(suggestion => {
+                    const li = document.createElement('li');
+                    li.textContent = suggestion;
+                    suggestionList.appendChild(li);
+                });
+                suggestionList.style.display = filteredSuggestions.length ? 'block' : 'none';
+            } else {
+                suggestionList.style.display = 'none';
+            }
+        }); 
+        
+    </script>
+    <hr>
+
+    <h1>task 44</h1>
+            Highlight invalid inputs instantly as the user types
+
+    <input type="text" id="invalidInput" placeholder="Enter only letters">
+    <script>
+
+
+        const invalidInput = document.getElementById('invalidInput');
+
+        invalidInput.addEventListener('input', () => {
+            const regex = /^[A-Za-z]*$/;
+            if (!regex.test(invalidInput.value)) {
+                invalidInput.style.borderColor = 'red';
+            } else {
+                invalidInput.style.borderColor = '';
+            }
+        }); 
+    </script>
+    <hr>
+
+    <h1>task 45</h1>
+
+    Show real-time result of a calculation based on inputs.
+
+    <input type="number" id="numInput1" placeholder="Number 1">
+    <input type="number" id="numInput2" placeholder="Number 2">
+    <p>Sum: <span id="sumResult">0</span></p>
+    <script>
+        const numInput1 = document.getElementById('numInput1');
+        const numInput2 = document.getElementById('numInput2');
+        const sumResult = document.getElementById('sumResult');
+
+        function updateSum() {
+            const sum = (parseFloat(numInput1.value) || 0) + (parseFloat(numInput2.value) || 0);
+            sumResult.textContent = sum;
+        }
+
+        numInput1.addEventListener('input', updateSum);
+        numInput2.addEventListener('input', updateSum);
+    </script>
+    <hr>
+
+    <h1>task 46</h1>
+
+Lock submit button while processing and unlock after completion
+
+    <input type="text" id="processInput" placeholder="Type something...">
+    <button id="processButton">Submit</button>
+    <script>
+        const processInput = document.getElementById('processInput');
+        const processButton = document.getElementById('processButton');
+
+        processButton.addEventListener('click', () => {
+            processButton.disabled = true;
+            processButton.textContent = 'Processing...';
+            // Simulate processing time
+            setTimeout(() => {
+                processButton.disabled = false;
+                processButton.textContent = 'Submit';
+                alert('Processing complete!');
+            }, 2000);
+        });
+    </script>
+    <hr>
+
+
+    <h1>task 47</h1>
+    .Display last activity time of the user
+    <p>Last Activity Time: <span id="lastActivity">Never</span></p>
+    <script>
+        const lastActivity = document.getElementById('lastActivity');
+
+        function updateLastActivity() {
+            const now = new Date();
+            lastActivity.textContent = now.toLocaleTimeString();
+        }
+
+        document.addEventListener('mousemove', updateLastActivity);
+        document.addEventListener('keydown', updateLastActivity);   
+    </script>
+    <hr>
+
+    <h1>task 48</h1>
+    Update UI when browser tab visibility changes
+    <p>Tab Status: <span id="tabStatus">Visible</span></p>  
+    <script>
+        const tabStatus = document.getElementById('tabStatus');
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                tabStatus.textContent = 'Hidden';
+            } else {
+                tabStatus.textContent = 'Visible';
+            }
+        }); 
+    </script>
+    <hr>
+
+    <h1>task 49</h1>
+    Show warning if the user tries to leave with unsaved data
+    <input type="text" id="unsavedInput" placeholder="Type something...">
+    <script>
+        const unsavedInput = document.getElementById('unsavedInput');
+        let isDirty = false;
+
+        unsavedInput.addEventListener('input', () => {
+            isDirty = true;
+        });
+
+        window.addEventListener('beforeunload', (event) => {
+            if (isDirty) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        }); 
+    </script>
+    <hr>
+
+    <h1>task 50</h1>
+    Build a page where multiple UI elements react to one user action
+    <input type="text" id="multiActionInput" placeholder="Type something...">
+    <p>Character Count: <span id="charCount">0</span></p>
+    <p>Reversed Text: <span id="reversedText"></span></p>
+    <script>
+
+        const multiActionInput = document.getElementById('multiActionInput');
+        const charCountt = document.getElementById('charCount');
+        const reversedText = document.getElementById('reversedText');
+
+        multiActionInput.addEventListener('input', () => {
+            charCountt .textContent = multiActionInput.value.length;
+            reversedText.textContent = multiActionInput.value.split('').reverse().join('');
+        }); 
+    </script>
+    <hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
